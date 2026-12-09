@@ -1,0 +1,502 @@
+{
+  "method": "Проверено агентом в отдельном профиле Chrome. Кнопки, вершины и фильтр проверены вводом мыши и клавиатуры. Состояние API и SQLite прочитаны для сверки.",
+  "code_revision": "73f7f8217f9909435d327057c1e1dd372b7754f1",
+  "verification": {
+    "walkthrough_exit_code": 0,
+    "walkthrough_output_excerpt": "layout_change {\"equal_layout_revision\":2,\"equal_layout_total\":3,\"changed_layout_revision\":3,\"changed_layout_total\":0,\"old_rows_in_db\":3}",
+    "final_preview_exit_code": 0,
+    "final_preview_output": "Chrome: три раздела, 3 + 4 шага, команда запуска и четыре снимка открыты. Маркеры критериев скрыты."
+  },
+  "fixtures": [
+    {
+      "file": "Северный мост.mp4",
+      "source": "assets/4.asf",
+      "first_frame": 1020,
+      "end_frame_exclusive": 1350,
+      "fps": 15,
+      "duration": 22,
+      "sha256": "de5aeaf5cb7e2bf2191b25e36d3d331544634edc4e92b7c395b3cef0aafb1b5d"
+    },
+    {
+      "file": "Другой отрезок.mp4",
+      "source": "assets/4.asf",
+      "first_frame": 240,
+      "end_frame_exclusive": 300,
+      "fps": 15,
+      "duration": 4,
+      "sha256": "3a3d07a6d8da35268a24b4ff0dc23cee97946a17b5e2011a0c8c9a5ee4ac4a52"
+    }
+  ],
+  "steps": {
+    "open_demo": {
+      "file": "4.asf",
+      "port": 8765,
+      "status": "Система онлайн",
+      "duration": "02:01",
+      "position": "01:12",
+      "cycle": "Цикл 82",
+      "edit_button": "Изменить полосы",
+      "play_button": "Приостановить видео",
+      "polygons": 2,
+      "total": 2284,
+      "lanes": [
+        {
+          "lane": "Полоса 1",
+          "count": "1 143"
+        },
+        {
+          "lane": "Полоса 2",
+          "count": "1 141"
+        }
+      ],
+      "recent": [
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 1 · Цикл 82",
+          "time": "01:11"
+        },
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 2 · Цикл 82",
+          "time": "01:09"
+        },
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 1 · Цикл 82",
+          "time": "01:04"
+        },
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 2 · Цикл 82",
+          "time": "00:58"
+        },
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 1 · Цикл 82",
+          "time": "00:49"
+        },
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 2 · Цикл 82",
+          "time": "00:48"
+        },
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 1 · Цикл 82",
+          "time": "00:41"
+        },
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 2 · Цикл 82",
+          "time": "00:39"
+        }
+      ],
+      "revision": 1,
+      "screenshot": "01-demo.jpg"
+    },
+    "rendered_guide": {
+      "command": ".\\Start.cmd --video \"D:\\Видео\\Северный мост.mp4\" --port 8766 --data-dir \"$env:LOCALAPPDATA\\Поток\\Северный мост\"",
+      "criteria_comments_hidden": true
+    },
+    "existing_port": {
+      "requested_video": "Северный мост.mp4",
+      "port": 8765,
+      "actual_video": "4.asf",
+      "exit_code": 0,
+      "requested_db_created": false
+    },
+    "fresh_database": {
+      "file": "Северный мост.mp4",
+      "port": 8766,
+      "status": "Система онлайн",
+      "duration": "00:22",
+      "position": "00:00",
+      "cycle": "Цикл 1",
+      "edit_button": "Разметить полосы",
+      "play_button": "Приостановить видео",
+      "polygons": 0,
+      "total": 0,
+      "lanes": [
+        {
+          "lane": "Полоса 1",
+          "count": "0"
+        },
+        {
+          "lane": "Полоса 2",
+          "count": "0"
+        }
+      ],
+      "recent": [],
+      "data_folder": "тестовая папка A",
+      "revision": 1,
+      "screenshot": "02-new-file.jpg"
+    },
+    "draw_lane": {
+      "selected": "Полоса 1",
+      "road_part": "правая полоса на кадре",
+      "vertices": 5,
+      "two_points_save_disabled": true,
+      "third_point_shows_gate": true,
+      "drag_undone": true,
+      "lane_2_cleared": true,
+      "screenshot": "03-editor.jpg"
+    },
+    "saved_layout": {
+      "file": "Северный мост.mp4",
+      "port": 8766,
+      "status": "На паузе",
+      "duration": "00:22",
+      "position": "00:00",
+      "cycle": "Цикл 1",
+      "edit_button": "Изменить полосы",
+      "play_button": "Продолжить видео",
+      "polygons": 1,
+      "total": 0,
+      "lanes": [
+        {
+          "lane": "Полоса 1",
+          "count": "0"
+        },
+        {
+          "lane": "Полоса 2",
+          "count": "0"
+        }
+      ],
+      "recent": [],
+      "revision": 2,
+      "zones": [
+        {
+          "id": "1",
+          "name": "Полоса 1",
+          "points": [
+            [
+              0.395,
+              0.31
+            ],
+            [
+              0.63,
+              0.31
+            ],
+            [
+              0.996,
+              0.84
+            ],
+            [
+              0.996,
+              0.975
+            ],
+            [
+              0.625,
+              0.975
+            ]
+          ]
+        }
+      ]
+    },
+    "first_count": {
+      "file": "Северный мост.mp4",
+      "port": 8766,
+      "status": "На паузе",
+      "duration": "00:22",
+      "position": "00:01",
+      "cycle": "Цикл 1",
+      "edit_button": "Изменить полосы",
+      "play_button": "Продолжить видео",
+      "polygons": 1,
+      "total": 1,
+      "lanes": [
+        {
+          "lane": "Полоса 1",
+          "count": "1"
+        },
+        {
+          "lane": "Полоса 2",
+          "count": "0"
+        }
+      ],
+      "recent": [
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 1 · Цикл 1",
+          "time": "00:01"
+        }
+      ],
+      "vehicle_table": [
+        [
+          "Легковой автомобиль",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "Автобус",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Велосипед",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Грузовик",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Мотоцикл",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "all_objects_table": [
+        [
+          "Легковой автомобиль",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "Автобус",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Велосипед",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Грузовик",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Животное",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Мотоцикл",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Пешеход",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "filter_kept_total": true,
+      "filter_kept_recent": true
+    },
+    "after_loop": {
+      "file": "Северный мост.mp4",
+      "port": 8766,
+      "status": "На паузе",
+      "duration": "00:22",
+      "position": "00:01",
+      "cycle": "Цикл 2",
+      "edit_button": "Изменить полосы",
+      "play_button": "Продолжить видео",
+      "polygons": 1,
+      "total": 3,
+      "lanes": [
+        {
+          "lane": "Полоса 1",
+          "count": "3"
+        },
+        {
+          "lane": "Полоса 2",
+          "count": "0"
+        }
+      ],
+      "recent": [
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 1 · Цикл 2",
+          "time": "00:01"
+        },
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 1 · Цикл 1",
+          "time": "00:12"
+        },
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 1 · Цикл 1",
+          "time": "00:01"
+        }
+      ],
+      "revision": 2,
+      "rows_before_switch": [
+        {
+          "id": 1,
+          "revision": 2,
+          "run_id": "9aa7b71da6084aa98d07b52224707d5b",
+          "loop": 1,
+          "lane_id": "1",
+          "track_id": 3,
+          "class_id": "car",
+          "video_time": 1.2666666666666666,
+          "recorded_at": "2026-12-09T15:48:40.667Z"
+        },
+        {
+          "id": 2,
+          "revision": 2,
+          "run_id": "9aa7b71da6084aa98d07b52224707d5b",
+          "loop": 1,
+          "lane_id": "1",
+          "track_id": 2,
+          "class_id": "car",
+          "video_time": 12.133333333333333,
+          "recorded_at": "2026-12-09T15:48:53.713Z"
+        },
+        {
+          "id": 3,
+          "revision": 2,
+          "run_id": "9aa7b71da6084aa98d07b52224707d5b",
+          "loop": 2,
+          "lane_id": "1",
+          "track_id": 2,
+          "class_id": "car",
+          "video_time": 1.2666666666666666,
+          "recorded_at": "2026-12-09T15:49:06.810Z"
+        }
+      ],
+      "screenshot": "04-count.jpg"
+    },
+    "other_file_same_database": {
+      "file": "Другой отрезок.mp4",
+      "port": 8767,
+      "status": "На паузе",
+      "duration": "00:04",
+      "position": "00:00",
+      "cycle": "Цикл 1",
+      "edit_button": "Изменить полосы",
+      "play_button": "Продолжить видео",
+      "polygons": 1,
+      "total": 3,
+      "lanes": [
+        {
+          "lane": "Полоса 1",
+          "count": "3"
+        },
+        {
+          "lane": "Полоса 2",
+          "count": "0"
+        }
+      ],
+      "recent": [
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 1 · Цикл 2",
+          "time": "00:01"
+        },
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 1 · Цикл 1",
+          "time": "00:12"
+        },
+        {
+          "label": "Легковой автомобиль",
+          "where": "Полоса 1 · Цикл 1",
+          "time": "00:01"
+        }
+      ],
+      "data_folder": "та же тестовая папка A",
+      "revision": 2,
+      "all_prior_event_ids": [
+        1,
+        2,
+        3
+      ],
+      "matched_events_in_recent": [
+        {
+          "class_id": "car",
+          "lane_id": "1",
+          "loop": 2,
+          "recorded_at": "2026-12-09T15:49:06.810Z",
+          "track_id": 2,
+          "video_time": 1.2666666666666666
+        },
+        {
+          "class_id": "car",
+          "lane_id": "1",
+          "loop": 1,
+          "recorded_at": "2026-12-09T15:48:53.713Z",
+          "track_id": 2,
+          "video_time": 12.133333333333333
+        },
+        {
+          "class_id": "car",
+          "lane_id": "1",
+          "loop": 1,
+          "recorded_at": "2026-12-09T15:48:40.667Z",
+          "track_id": 3,
+          "video_time": 1.2666666666666666
+        }
+      ],
+      "events_in_db_now": [
+        {
+          "id": 1,
+          "revision": 2,
+          "run_id": "9aa7b71da6084aa98d07b52224707d5b",
+          "loop": 1,
+          "lane_id": "1",
+          "track_id": 3,
+          "class_id": "car",
+          "video_time": 1.2666666666666666,
+          "recorded_at": "2026-12-09T15:48:40.667Z"
+        },
+        {
+          "id": 2,
+          "revision": 2,
+          "run_id": "9aa7b71da6084aa98d07b52224707d5b",
+          "loop": 1,
+          "lane_id": "1",
+          "track_id": 2,
+          "class_id": "car",
+          "video_time": 12.133333333333333,
+          "recorded_at": "2026-12-09T15:48:53.713Z"
+        },
+        {
+          "id": 3,
+          "revision": 2,
+          "run_id": "9aa7b71da6084aa98d07b52224707d5b",
+          "loop": 2,
+          "lane_id": "1",
+          "track_id": 2,
+          "class_id": "car",
+          "video_time": 1.2666666666666666,
+          "recorded_at": "2026-12-09T15:49:06.810Z"
+        }
+      ],
+      "screenshot": "05-reused-database.jpg"
+    },
+    "layout_change": {
+      "equal_layout_revision": 2,
+      "equal_layout_total": 3,
+      "changed_layout_revision": 3,
+      "changed_layout_total": 0,
+      "old_rows_in_db": 3
+    }
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "demo_layout": {
+    "before": 1,
+    "after": 1,
+    "same_zones": true
+  },
+  "checked_at": "2026-12-09T15:49:10.990Z"
+}

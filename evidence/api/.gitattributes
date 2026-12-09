@@ -1,0 +1,3 @@
+# Preserve the captured HTTP messages and the uploaded request body byte for byte.
+*.http -text
+zones.json -text

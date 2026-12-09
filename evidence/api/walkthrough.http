@@ -1,0 +1,67 @@
+### 01-state-before | request
+GET /api/state HTTP/1.1
+Host: 127.0.0.1:8766
+User-Agent: curl/8.13.0
+Accept: */*
+
+
+### 01-state-before | response
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Length: 1210
+Content-Type: application/json
+Date: Wed, 09 Dec 2026 16:56:36 GMT
+Server: waitress
+X-Content-Type-Options: nosniff
+
+{"classes":[{"id":"car","name":"\u041b\u0435\u0433\u043a\u043e\u0432\u043e\u0439 \u0430\u0432\u0442\u043e\u043c\u043e\u0431\u0438\u043b\u044c","vehicle":true},{"id":"truck","name":"\u0413\u0440\u0443\u0437\u043e\u0432\u0438\u043a","vehicle":true},{"id":"bus","name":"\u0410\u0432\u0442\u043e\u0431\u0443\u0441","vehicle":true},{"id":"motorcycle","name":"\u041c\u043e\u0442\u043e\u0446\u0438\u043a\u043b","vehicle":true},{"id":"bicycle","name":"\u0412\u0435\u043b\u043e\u0441\u0438\u043f\u0435\u0434","vehicle":true},{"id":"pedestrian","name":"\u041f\u0435\u0448\u0435\u0445\u043e\u0434","vehicle":false},{"id":"animal","name":"\u0416\u0438\u0432\u043e\u0442\u043d\u043e\u0435","vehicle":false}],"detector":"YOLOX-Tiny","duration":121.2,"error":null,"fps":0,"frame":6,"height":720,"loop":1,"paused":false,"recent":[],"revision":1,"source_fps":15.0,"stats":{},"status":"ready","video":"4.asf","video_time":0.3333333333333333,"width":1280,"zones":[{"id":"1","name":"\u041f\u043e\u043b\u043e\u0441\u0430 1","points":[[0.27,0.31],[0.395,0.31],[0.625,0.98],[0.25,0.98],[0.226,0.62]]},{"id":"2","name":"\u041f\u043e\u043b\u043e\u0441\u0430 2","points":[[0.395,0.31],[0.63,0.31],[1.0,0.84],[1.0,0.98],[0.625,0.98]]}]}
+
+
+### 02-replace-with-lane-1 | request
+PUT /api/zones HTTP/1.1
+Host: 127.0.0.1:8766
+User-Agent: curl/8.13.0
+Accept: */*
+Content-Type: application/json
+Content-Length: 188
+
+{
+  "revision": 1,
+  "zones": [
+    {
+      "id": "1",
+      "name": "Полоса 1",
+      "points": [[0.27, 0.31], [0.395, 0.31], [0.625, 0.98], [0.25, 0.98], [0.226, 0.62]]
+    }
+  ]
+}
+### 02-replace-with-lane-1 | response
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Length: 1066
+Content-Type: application/json
+Date: Wed, 09 Dec 2026 16:56:36 GMT
+Server: waitress
+X-Content-Type-Options: nosniff
+
+{"classes":[{"id":"car","name":"\u041b\u0435\u0433\u043a\u043e\u0432\u043e\u0439 \u0430\u0432\u0442\u043e\u043c\u043e\u0431\u0438\u043b\u044c","vehicle":true},{"id":"truck","name":"\u0413\u0440\u0443\u0437\u043e\u0432\u0438\u043a","vehicle":true},{"id":"bus","name":"\u0410\u0432\u0442\u043e\u0431\u0443\u0441","vehicle":true},{"id":"motorcycle","name":"\u041c\u043e\u0442\u043e\u0446\u0438\u043a\u043b","vehicle":true},{"id":"bicycle","name":"\u0412\u0435\u043b\u043e\u0441\u0438\u043f\u0435\u0434","vehicle":true},{"id":"pedestrian","name":"\u041f\u0435\u0448\u0435\u0445\u043e\u0434","vehicle":false},{"id":"animal","name":"\u0416\u0438\u0432\u043e\u0442\u043d\u043e\u0435","vehicle":false}],"detector":"YOLOX-Tiny","duration":121.2,"error":null,"fps":0,"frame":10,"height":720,"loop":1,"paused":false,"recent":[],"revision":2,"source_fps":15.0,"stats":{},"status":"ready","video":"4.asf","video_time":0.6,"width":1280,"zones":[{"id":"1","name":"\u041f\u043e\u043b\u043e\u0441\u0430 1","points":[[0.27,0.31],[0.395,0.31],[0.625,0.98],[0.25,0.98],[0.226,0.62]]}]}
+
+
+### 03-state-readback | request
+GET /api/state HTTP/1.1
+Host: 127.0.0.1:8766
+User-Agent: curl/8.13.0
+Accept: */*
+
+
+### 03-state-readback | response
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Length: 1081
+Content-Type: application/json
+Date: Wed, 09 Dec 2026 16:56:36 GMT
+Server: waitress
+X-Content-Type-Options: nosniff
+
+{"classes":[{"id":"car","name":"\u041b\u0435\u0433\u043a\u043e\u0432\u043e\u0439 \u0430\u0432\u0442\u043e\u043c\u043e\u0431\u0438\u043b\u044c","vehicle":true},{"id":"truck","name":"\u0413\u0440\u0443\u0437\u043e\u0432\u0438\u043a","vehicle":true},{"id":"bus","name":"\u0410\u0432\u0442\u043e\u0431\u0443\u0441","vehicle":true},{"id":"motorcycle","name":"\u041c\u043e\u0442\u043e\u0446\u0438\u043a\u043b","vehicle":true},{"id":"bicycle","name":"\u0412\u0435\u043b\u043e\u0441\u0438\u043f\u0435\u0434","vehicle":true},{"id":"pedestrian","name":"\u041f\u0435\u0448\u0435\u0445\u043e\u0434","vehicle":false},{"id":"animal","name":"\u0416\u0438\u0432\u043e\u0442\u043d\u043e\u0435","vehicle":false}],"detector":"YOLOX-Tiny","duration":121.2,"error":null,"fps":0,"frame":12,"height":720,"loop":1,"paused":false,"recent":[],"revision":2,"source_fps":15.0,"stats":{},"status":"ready","video":"4.asf","video_time":0.7333333333333333,"width":1280,"zones":[{"id":"1","name":"\u041f\u043e\u043b\u043e\u0441\u0430 1","points":[[0.27,0.31],[0.395,0.31],[0.625,0.98],[0.25,0.98],[0.226,0.62]]}]}
+

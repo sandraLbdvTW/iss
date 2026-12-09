@@ -20,8 +20,8 @@
 
 Машина — объект на видео, проезд в счётчике — зарегистрированное событие. Для полосы в тексте пиши lane. В JSON массив полос называется `zones`. [Руководство](docs/user-guide.md) · [Справочник API](docs/api.md)
 
-**В английском тексте** нумеруй [шаги](https://developers.google.com/style/procedures). В каждом опиши одно действие в повелительной форме. [Google developer documentation style guide](https://developers.google.com/style)
-
+**В английском тексте** нумеруй [шаги](https://developers.google.com/style/procedures). В каждом опиши одно действие в повелительной форме. [Google developer documentation style guide](https://developers.google.com/style).
+После перевода сверь с оригиналом, какие шаги обязательны. Для остальных сохрани в переводе условие, при котором они нужны.\
 [Подпись кнопки](https://developers.google.com/style/ui-elements) оставляй по-русски и выделяй полужирным. Английское пояснение пиши обычным шрифтом. Например, «To save the layout, click **Сохранить разметку**».
 
 **Без перевода** оставляй команды, параметры, имена и пути файлов, пути API, ключи JSON, значения вроде `car` (легковой автомобиль) и текст реальных ответов, включая ошибки. В приложении пиши [«Поток»](static/index.html#L15), в установщике — [ITS Lane Monitor](setup.iss#L3).

@@ -53,15 +53,19 @@ In **Учёт транспорта** (Vehicle counts), the number under **Все
 
 Поток tracks the midpoint of the bottom edge of the box around an object. It records a passage when that point crosses the dashed line in either direction, inside the lane or on its boundary. On each side of the line, the app must see the point at least two pixels away from the line, measured in the original video frame. A box can appear without adding a passage to the count. <!-- К-17, К-18, К-19, К-28 -->
 
-**The app can record multiple passages for a single vehicle.** The label on a vehicle’s box shows the lane number before the dot. The number after the dot is the tracking ID Поток assigned to that vehicle in that lane. On each pass through the video, the app counts only the first crossing of the dashed line for that ID. This limit applies within a single run with the same layout. If the vehicle gets a new ID as it moves through the lane, Поток records one more passage when it detects a crossing under that new ID. <!-- К-17, К-20, К-21, К-22, К-28 -->
+**The app can record more than one passage even when a vehicle goes through a lane only once.** The label on a vehicle’s box shows the lane number before the dot. The number after the dot is the tracking ID Поток assigned to that vehicle in that lane. On each pass through the video, the app counts only the first crossing of the dashed line for that ID. This limit applies within a single run with the same layout. If the vehicle gets a new ID as it moves through the lane, Поток records one more passage when it detects a crossing under that new ID. <!-- К-17, К-20, К-21, К-22, К-28 -->
 
 **At a shared lane boundary,** Поток tracks movement in each lane separately. If a vehicle is visible in both lanes and crosses the dashed line in each, both lanes can record a passage for that vehicle. <!-- К-23, К-28 -->
 
 1. At the top of the page, click **Статистика** (Statistics). The **Статистика по классам** (Statistics by class) table shows passages for cars, trucks, buses, motorcycles, and bicycles.
 2. To include pedestrians and animals in the table, select **Все объекты** (All objects). The vehicle total stays the same when you change the filter. <!-- К-28, К-29 -->
-3. In **Последние проезды** (Recent passages), find the two events you want to check. The list shows up to eight events. Each entry gives the lane, the playback cycle (**Цикл**), and the time from the start of the video. One cycle is one pass through the recording.
-4. Find the frames at those two times in your recording.
-5. Compare the vehicle’s movement in the indicated lane to see whether both events came from the same crossing. <!-- К-21, К-22, К-24, К-26, К-30 -->
+
+The **Последние проезды** (Recent passages) list shows up to eight events, newest first. Each entry gives the object class, the lane, the playback cycle (**Цикл**), and the time from the start of the video. One cycle is one pass through the recording. <!-- К-24, К-26, К-30 -->
+
+> **Tip.** If you think Поток counted the same crossing twice, you can check the two events against your recording.
+>
+> 1. Find the frames at the times shown for the two events.
+> 2. Compare the vehicle’s movement in the indicated lane between those times. <!-- К-21, К-22 -->
 
 ### What happens to earlier counts?
 
@@ -69,7 +73,7 @@ In **Учёт транспорта** (Vehicle counts), the number under **Все
 - **When you change the layout.** Saving a change to either lane outline resets the counts for both lanes to zero. Earlier passages stay in the data directory. Saving the layout unchanged preserves the counts. <!-- К-12, К-13 -->
 - **When you open a different recording.** If you use the same data directory (`--data-dir`) for another video, Поток loads the saved layout and includes earlier passages recorded with that layout in the total. An empty data directory gives the new recording its own count. <!-- К-1, К-27 -->
 
-### Switch to another recording
+## Switch to another recording
 
 1. In the PowerShell window running Поток, press `Ctrl+C` to stop the current run.
 2. Run the command in [Open your recording](#open-your-recording) with the paths for the new video and its data directory.

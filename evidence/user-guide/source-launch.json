@@ -1,0 +1,98 @@
+{
+  "source": {
+    "revision": "fc5b331e317e77aa309c7e8cb32229706b2c5301",
+    "files": [
+      "README.md",
+      "app.py",
+      "requirements.txt",
+      "Start.cmd",
+      "assets/4.asf",
+      "assets/detector/yolox_tiny.onnx",
+      "engine/native/nnlab_lane_tracker.dll"
+    ],
+    "runtime_in_archive": false
+  },
+  "test_file": {
+    "name": "Утренний въезд.mp4",
+    "duration": "00:22",
+    "source": "assets/4.asf",
+    "first_frame": 1020,
+    "end_frame_exclusive": 1350,
+    "sha256": "de5aeaf5cb7e2bf2191b25e36d3d331544634edc4e92b7c395b3cef0aafb1b5d"
+  },
+  "working_directory": "C:\\Users\\Work\\AppData\\Local\\Temp\\potok-source-450021f59f\\sources",
+  "windows_launcher": "-V:3.14 *        C:\\Users\\Work\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+  "browser": "Chrome/158.0.8127.108",
+  "version_check": {
+    "command": "py -3.11 --version",
+    "exit_code": 103,
+    "output": "No suitable Python runtime found"
+  },
+  "guide_scope": {
+    "lane_and_statistics_text_same_as_source": true,
+    "documented_url": "http://127.0.0.1:8765/"
+  },
+  "copied_from_guide": {
+    "setup": "py -3.11 -m pip install -r requirements.txt",
+    "launch": "py -3.11 app.py --browser --video \"D:\\Видео\\Северный мост.mp4\" --data-dir \"D:\\Результаты Потока\\Северный мост\""
+  },
+  "attempts": [
+    {
+      "command": "py -3.11 app.py --browser --video \"C:\\Users\\Work\\AppData\\Local\\Temp\\potok-source-450021f59f\\Видео для проверки\\Утренний въезд.mp4\" --data-dir \"C:\\Users\\Work\\AppData\\Local\\Temp\\potok-source-450021f59f\\run-SIEvBs\\Результаты записи\" --port 8766",
+      "exit_code": 103,
+      "output": [
+        "No suitable Python runtime found",
+        "Pass --list (-0) to see all detected environments on your machine",
+        "or set environment variable PYLAUNCHER_ALLOW_INSTALL to use winget",
+        "or open the Microsoft Store to the requested version."
+      ]
+    },
+    {
+      "command": "& \"D:\\fun-projects\\iss\\runtime\\python.exe\" app.py --browser --video \"C:\\Users\\Work\\AppData\\Local\\Temp\\potok-source-450021f59f\\Видео для проверки\\Утренний въезд.mp4\" --data-dir \"C:\\Users\\Work\\AppData\\Local\\Temp\\potok-source-450021f59f\\run-SIEvBs\\Результаты записи\" --port 8766",
+      "outcome": "открыта вкладка Chrome",
+      "working_directory": "C:\\Users\\Work\\AppData\\Local\\Temp\\potok-source-450021f59f\\sources"
+    }
+  ],
+  "test_interpreter": {
+    "python": "3.11.9",
+    "bits": 64,
+    "packages": [
+      "openvino==2024.6.0",
+      "opencv-python-headless==4.10.0.84",
+      "numpy==1.26.4",
+      "Flask==3.1.2",
+      "waitress==3.0.2"
+    ]
+  },
+  "observed": {
+    "url": "http://127.0.0.1:8766/",
+    "filename": "Утренний въезд.mp4",
+    "header": "Видеопоток",
+    "filename_right_of_header": true,
+    "status": "Система онлайн",
+    "video_size": "1280 × 720",
+    "duration": "00:22",
+    "button": "Разметить полосы",
+    "enabled": true,
+    "polygons": 0,
+    "total": "0",
+    "auto_opened": true,
+    "manually_opened_url_filename": "Утренний въезд.mp4",
+    "created_database": true,
+    "screenshot": "source-launch.jpg"
+  },
+  "original_demo": {
+    "port": 8765,
+    "filename": "4.asf",
+    "revision": 1,
+    "zones": 2,
+    "same_before_and_after": true
+  },
+  "sourced_only": {
+    "preparation": "Команда установки сверена с README и requirements.txt. Установка в чистый Python в этой проверке не выполнялась.",
+    "default_url": "Открытие нового файла на свободном стандартном порту сверено с app.py. На этой машине на 8765 работало демо.",
+    "stop": "Сочетание Ctrl+C сверено с сообщением в app.py. Для очистки завершён только тестовый процесс."
+  },
+  "checked_at": "2026-12-09T16:22:50.856Z",
+  "check_exit_code": 0
+}

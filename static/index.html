@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Поток · Мониторинг движения</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="#monitor" aria-label="Поток, к мониторингу"><img src="/static/mark.svg" alt="" width="34" height="34"><span>Поток</span></a>
+      <nav aria-label="Разделы"><a class="active" href="#monitor">Мониторинг</a><a href="#analytics">Статистика</a></nav>
+      <span class="system-state" id="system-state" role="status"><i class="dot"></i><span>Подключение</span></span>
+    </div>
+  </header>
+  <main class="shell" id="monitor">
+    <div class="page-heading">
+      <div><h1>Мониторинг движения</h1><p class="subtitle">Учёт по текущей разметке за все циклы записи</p></div>
+      <button id="edit" class="btn primary" disabled><i data-icon="polygon"></i><span>Разметить полосы</span></button>
+    </div>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <div class="top-grid">
+      <section class="panel video-panel" id="video-panel" aria-labelledby="video-title">
+        <div class="panel-head"><div class="section-title"><i data-icon="video"></i><h2 id="video-title">Видеопоток</h2></div><span class="file-tag"><i data-icon="file"></i><span id="filename">—</span></span></div>
+        <div class="stage" id="stage">
+          <div class="image-plane" id="plane">
+            <img id="stream" alt="Видеозапись дорожного движения" src="/stream.mjpg" draggable="false">
+            <svg id="zones" viewBox="0 0 1000 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-label="Контуры полос"></svg>
+          </div>
+          <div class="stream-status" id="stream-status"><i data-icon="video"></i><span>Ожидание видеопотока</span></div>
+        </div>
+        <div class="video-controls">
+          <button class="icon-btn play" id="play" disabled title="Приостановить видео" aria-label="Приостановить видео"><i data-icon="pause"></i></button>
+          <div class="timecode"><span id="position">--:--</span><em>/</em><span id="duration">--:--</span></div>
+          <span class="cycle"><i data-icon="repeat"></i><span id="loop">Цикл —</span></span>
+          <span id="dimensions" class="dimensions"></span>
+          <button class="icon-btn" id="fullscreen" title="На весь экран" aria-label="На весь экран"><i data-icon="expand"></i></button>
+        </div>
+      </section>
+      <section id="counts-panel" class="panel side-panel" aria-labelledby="counts-title">
+        <div class="panel-head"><div class="section-title"><i data-icon="chart"></i><h2 id="counts-title">Учёт транспорта</h2></div></div>
+        <div class="summary">
+          <p>Всего проездов ТС</p><div id="total" class="total">—</div>
+          <div class="split-bar" aria-hidden="true"><i id="share1"></i><i id="share2"></i></div>
+          <div id="lane-totals"></div>
+          <div class="top-classes" id="top-classes" hidden></div>
+        </div>
+        <p id="scope" class="scope"><i data-icon="layers"></i><span>Проезд засчитывается при пересечении пунктирной линии в зоне полосы.</span></p>
+      </section>
+      <section id="editor" class="panel side-panel" aria-labelledby="editor-title" hidden>
+        <div class="panel-head"><div class="section-title"><i data-icon="polygon"></i><h2 id="editor-title">Разметка полос</h2></div><button class="icon-btn" id="cancel" title="Отменить изменения" aria-label="Отменить изменения"><i data-icon="close"></i></button></div>
+        <div class="editor-body">
+          <div class="lane-tabs" role="group" aria-label="Редактируемая полоса"><button data-lane="1"><i></i>Полоса 1</button><button data-lane="2"><i></i>Полоса 2</button></div>
+          <p class="editor-tip">Поставьте на видео минимум три точки по контуру полосы. Вершины можно перетаскивать.</p>
+          <div class="point-count"><i data-icon="polygon"></i><span id="points">Точек — 0</span></div>
+          <div class="edit-actions"><button class="btn subtle" id="undo"><i data-icon="undo"></i>Назад</button><button class="btn subtle" id="clear"><i data-icon="trash"></i>Очистить</button></div>
+          <p class="edit-note">Изменение разметки начнёт новый подсчёт.</p>
+          <p id="edit-error" role="alert" hidden></p>
+          <button id="save" class="btn primary save"><i data-icon="check"></i>Сохранить разметку</button>
+        </div>
+      </section>
+    </div>
+    <div class="bottom-grid" id="analytics">
+      <section class="panel" aria-labelledby="class-title">
+        <div class="panel-head table-head"><div class="section-title"><i data-icon="table"></i><h2 id="class-title">Статистика по классам</h2></div>
+          <select id="filter" aria-label="Показывать классы"><option value="vehicles">Транспорт</option><option value="all">Все объекты</option></select>
+        </div>
+        <div class="table-scroll"><table><thead><tr><th scope="col">Класс объекта</th><th scope="col"><span class="swatch lane1"></span>Полоса 1</th><th scope="col"><span class="swatch lane2"></span>Полоса 2</th><th scope="col">Всего</th></tr></thead><tbody id="class-list"></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="recent-title">
+        <div class="panel-head"><div class="section-title"><i data-icon="activity"></i><h2 id="recent-title">Последние проезды</h2></div></div>
+        <div id="recent"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.venv/
+.wheelhouse/
+runtime/
+/python-3.11.9-amd64/
+/python-3.11.9-amd64.zip
+data/
+dist/
+__pycache__/
+*.pyc
+.idea/
+

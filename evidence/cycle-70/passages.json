@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1949,
+    "revision": 1,
+    "run_id": "db799ba5d8b74a1daf4422d225f0ce85",
+    "loop": 70,
+    "lane_id": "2",
+    "track_id": 62,
+    "class_id": "car",
+    "video_time": 76.4,
+    "recorded_at": "2026-12-09T13:08:04.378Z"
+  },
+  {
+    "id": 1950,
+    "revision": 1,
+    "run_id": "db799ba5d8b74a1daf4422d225f0ce85",
+    "loop": 70,
+    "lane_id": "2",
+    "track_id": 72,
+    "class_id": "car",
+    "video_time": 81.46666666666667,
+    "recorded_at": "2026-12-09T13:08:10.569Z"
+  },
+  {
+    "id": 1952,
+    "revision": 1,
+    "run_id": "db799ba5d8b74a1daf4422d225f0ce85",
+    "loop": 70,
+    "lane_id": "2",
+    "track_id": 81,
+    "class_id": "car",
+    "video_time": 91.26666666666667,
+    "recorded_at": "2026-12-09T13:08:22.468Z"
+  }
+]
